@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인적자원개발 기말 공부방</title>
+<meta name="claude:search" content="인적자원개발(HRD) 기말 시험 공부 페이지. 9~14주 개념 노트, 암기 노트, 뒤집는 암기 카드, 오답 노트가 있다. 문제 은행에서 주차·소제목 범위와 난이도(개념 확인, 구분·적용, 심화), 유형(객관식, OX, 단답, 서술)을 골라 풀고 바로 채점한다. 어두운 배경의 단정한 학습 앱 모양.">
+<meta name="description" content="인적자원개발(HRD) 기말(9~14주): 개념 노트, 암기 노트, 암기 카드, 범위·난이도별 문제 은행">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>H</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>HRD 기말</h1>
+  <nav class="tabs">
+    <a href="#notes" data-tab="notes">개념 노트</a>
+    <a href="#memo" data-tab="memo">암기 노트</a>
+    <a href="#cards" data-tab="cards">암기 카드</a>
+    <a href="#quiz" data-tab="quiz">문제 풀기</a>
+    <a href="#wrong" data-tab="wrong">오답 노트</a>
+  </nav>
+  <button id="toc-btn" aria-expanded="false" aria-controls="toc">목차</button>
+  <button id="theme" title="테마 전환" aria-label="테마 전환">◐</button>
+  <div class="weeks" id="weeks"></div>
+</header>
+
+<section id="notes" class="tab">
+  <div class="wrap">
+    <nav id="toc" aria-label="목차"></nav>
+    <main id="notes-main">
+<!--NOTES-->
+    </main>
+  </div>
+</section>
+
+<section id="memo" class="tab"><main class="narrow" id="memo-main"></main></section>
+
+<section id="cards" class="tab"><main class="narrow">
+  <div class="bar">
+    <select id="card-kind"><option value="">모든 종류</option><option>개념</option><option>비교</option><option>숫자</option><option>순서</option><option>함정</option></select>
+    <label><input type="checkbox" id="card-unknown"> 모르는 카드만</label>
+    <button id="card-shuffle">섞기</button>
+    <button id="card-reset" class="ghost">기록 초기화</button>
+  </div>
+  <div id="card-stage"></div>
+  <p class="hint">카드 클릭 또는 <kbd>Space</kbd> 뒤집기 · <kbd>←</kbd><kbd>→</kbd> 이동 · <kbd>1</kbd> 알아요 · <kbd>2</kbd> 다시</p>
+</main></section>
+
+<section id="quiz" class="tab"><main class="narrow">
+  <div id="quiz-setup">
+    <div class="presets">
+      <b>빠른 시작</b>
+      <button data-p="quick" title="★ 핵심 소제목, 개념 확인+구분, 객관식·OX, 무작위 20문제">핵심 빠른 점검</button>
+      <button data-p="mock" title="전 범위, 모든 난이도, 객관식·OX·단답, 무작위 30문제">실전 모의 30</button>
+      <button data-p="deep" title="고른 범위의 심화 문제만">심화만</button>
+      <button data-p="weak" title="고른 범위에서 안 푼 문제 + 틀린 문제, 쉬운 것부터">안 푼·틀린 것</button>
+    </div>
+    <fieldset class="qf"><legend>범위 <small id="range-sum"></small></legend>
+      <div class="bar">
+        <button id="r-all" class="ghost">전체 선택</button>
+        <button id="r-none" class="ghost">전체 해제</button>
+        <button id="r-star" class="ghost">★ 핵심만</button>
+        <button id="r-open" class="ghost">모두 펼치기</button>
+      </div>
+      <div id="range"></div>
+    </fieldset>
+    <fieldset class="qf"><legend>난이도</legend><div class="bar">
+      <label><input type="checkbox" class="qlv" value="1" checked> <span class="lv lv1">1 개념 확인</span></label>
+      <label><input type="checkbox" class="qlv" value="2" checked> <span class="lv lv2">2 구분·적용</span></label>
+      <label><input type="checkbox" class="qlv" value="3" checked> <span class="lv lv3">3 심화</span></label>
+    </div></fieldset>
+    <fieldset class="qf"><legend>유형</legend><div class="bar">
+      <label><input type="checkbox" class="qtype" value="객관식" checked> 객관식</label>
+      <label><input type="checkbox" class="qtype" value="OX" checked> OX</label>
+      <label><input type="checkbox" class="qtype" value="단답" checked> 단답·빈칸</label>
+      <label><input type="checkbox" class="qtype" value="서술" checked> 서술</label>
+    </div></fieldset>
+    <fieldset class="qf"><legend>방식</legend><div class="bar">
+      <select id="quiz-filter" aria-label="풀이 기록"><option value="all">전체 문제</option><option value="new">안 푼 문제</option><option value="wrong">틀린 문제</option><option value="weak">안 푼 + 틀린</option></select>
+      <select id="quiz-order" aria-label="순서"><option value="rand">무작위</option><option value="easy">쉬운 것부터</option><option value="seq">강의 순서</option></select>
+      <select id="quiz-n" aria-label="문제 수"><option value="0">모두</option><option value="10">10문제</option><option value="20">20문제</option><option value="30">30문제</option><option value="50">50문제</option></select>
+    </div></fieldset>
+    <div class="go"><span id="q-count"></span><button id="quiz-start" class="primary">시작</button></div>
+  </div>
+  <div id="quiz-stage"></div>
+</main></section>
+
+<section id="wrong" class="tab"><main class="narrow" id="wrong-main"></main></section>
+
+<script>window.MEMO = /*MEMO*/;</script>
+<script defer src="app.js"></script>
+</body>
+</html>
